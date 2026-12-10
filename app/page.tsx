@@ -58,106 +58,145 @@ const MENU_ITEMS = [
       "Ceremonial-grade Uji matcha layered over cold oat milk and a bold ristretto float.",
     price: "₱170",
   },
-   {
-    name: "Black coffee",
-    tag: "Regular",
-    variant: "default" as const,
-    description:
-      "Smooth, balanced, and freshly brewed for an easy everyday cup. Enjoy it black or with milk and sugar",
-    price: "₱65",
-  },
 ];
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+      {/* Soft Ambient Warm Glows */}
+      <div className="pointer-events-none fixed -top-32 -left-32 h-96 w-96 rounded-full bg-secondary/25 blur-3xl" />
+      <div className="pointer-events-none fixed top-1/2 -right-32 h-96 w-96 rounded-full bg-accent/15 blur-3xl" />
+
       {/* Top Navigation */}
-      <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="#" className="text-xl font-bold tracking-tight">
-            Le café
+          <a
+            href="#"
+            className="flex items-center gap-2 text-xl font-bold tracking-tight transition-opacity hover:opacity-80"
+          >
+            <span>Le café</span>
+            <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-secondary" />
           </a>
 
-          <nav className="hidden gap-6 text-sm text-muted-foreground md:flex">
-            <a href="#menu" className="transition-colors hover:text-foreground">
-              Menu
-            </a>
-            <a href="#about" className="transition-colors hover:text-foreground">
-              Our Craft
-            </a>
-            <a href="#visit" className="transition-colors hover:text-foreground">
-              Visit Us
-            </a>
+          <nav className="hidden gap-7 text-sm text-muted-foreground md:flex">
+            {[
+              { label: "Menu", href: "#menu" },
+              { label: "Our Craft", href: "#about" },
+              { label: "Visit Us", href: "#visit" },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="relative py-1 transition-colors hover:text-foreground after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
 
           <a href="#menu">
-            <Button size="sm">Order Ahead</Button>
+            <Button
+              size="sm"
+              className="transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+            >
+              Order Ahead
+            </Button>
           </a>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6">
+      <main className="relative z-10 mx-auto max-w-5xl px-6">
         {/* Hero Section */}
         <section className="grid grid-cols-1 items-center gap-10 py-16 md:grid-cols-2 md:py-24">
           <div className="space-y-5">
-            <Badge variant="secondary" className="px-3 py-1">
-              Small-Batch Roastery & Café
-            </Badge>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <div className="animate-fade-up">
+              <Badge variant="secondary" className="px-3 py-1 shadow-xs">
+                Small-Batch Roastery & Café
+              </Badge>
+            </div>
+
+            <h1 className="animate-fade-up-delay-1 text-4xl font-bold tracking-tight sm:text-5xl">
               Slow-roasted warmth in every quiet cup.
             </h1>
-            <p className="text-base leading-relaxed text-muted-foreground">
+
+            <p className="animate-fade-up-delay-2 text-base leading-relaxed text-muted-foreground">
               At Le café, we roast ethically sourced beans in small weekly
               batches and pair them with hand-laminated pastries crafted fresh
               before sunrise.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+
+            <div className="animate-fade-up-delay-2 flex flex-wrap gap-3 pt-2">
               <a href="#menu">
-                <Button size="lg">Check le coffee</Button>
+                <Button
+                  size="lg"
+                  className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
+                >
+                  Explore Menu
+                </Button>
               </a>
               <a href="#visit">
-                <Button size="lg" variant="secondary">
-                  Find le Shop
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95"
+                >
+                  Find the Shop
                 </Button>
               </a>
             </div>
           </div>
 
-          {/* Styled Feature Card Visual */}
-          <Card className="border-2 border-primary/15 bg-card shadow-md">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <Badge>Roaster&apos;s Pick</Badge>
-                <span className="text-xs font-medium text-muted-foreground">
-                  Batch #42 • Medium Roast
-                </span>
-              </div>
-              <CardTitle className="pt-2 text-2xl">
-                Twilight Reserve Pour-Over
-              </CardTitle>
-              <CardDescription>
-                Tasting notes of dark plum, toasted cacao, and warm peach blossom.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm">
-              <div className="flex justify-between rounded-lg bg-muted p-3">
-                <span className="text-muted-foreground">Origin</span>
-                <span className="font-medium">Benguet & Ethiopia Blend</span>
-              </div>
-              <div className="flex justify-between rounded-lg bg-muted p-3">
-                <span className="text-muted-foreground">Brew Method</span>
-                <span className="font-medium">V60 Hand Pour (3 mins)</span>
-              </div>
-            </CardContent>
-            <CardFooter className="flex items-center justify-between border-t pt-4">
-              <span className="text-lg font-bold">₱165 / cup</span>
-              <a href="#menu">
-                <Button size="sm" variant="outline">
-                  See Full Menu
-                </Button>
-              </a>
-            </CardFooter>
-          </Card>
+          {/* Floating Roaster's Pick Card with Rising Steam Wisps */}
+          <div className="animate-fade-up-delay-1 relative pt-4">
+            {/* Rising Steam Animation */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2 right-12 flex gap-2.5"
+            >
+              <span className="animate-steam-1 h-6 w-1 rounded-full bg-accent/50 blur-[1px]" />
+              <span className="animate-steam-2 h-8 w-1 rounded-full bg-secondary/70 blur-[1px]" />
+              <span className="animate-steam-3 h-5 w-1 rounded-full bg-primary/40 blur-[1px]" />
+            </div>
+
+            <Card className="animate-float border-2 border-primary/15 bg-card shadow-md transition-shadow duration-300 hover:shadow-xl">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <Badge>Roaster&apos;s Pick</Badge>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Batch #42 • Medium Roast
+                  </span>
+                </div>
+                <CardTitle className="pt-2 text-2xl">
+                  Twilight Reserve Pour-Over
+                </CardTitle>
+                <CardDescription>
+                  Tasting notes of dark plum, toasted cacao, and warm peach blossom.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm">
+                <div className="flex justify-between rounded-lg bg-muted p-3 transition-colors duration-200 hover:bg-muted/80">
+                  <span className="text-muted-foreground">Origin</span>
+                  <span className="font-medium">Benguet & Ethiopia Blend</span>
+                </div>
+                <div className="flex justify-between rounded-lg bg-muted p-3 transition-colors duration-200 hover:bg-muted/80">
+                  <span className="text-muted-foreground">Brew Method</span>
+                  <span className="font-medium">V60 Hand Pour (3 mins)</span>
+                </div>
+              </CardContent>
+              <CardFooter className="flex items-center justify-between border-t pt-4">
+                <span className="text-lg font-bold">₱165 / cup</span>
+                <a href="#menu">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+                  >
+                    See Full Menu
+                  </Button>
+                </a>
+              </CardFooter>
+            </Card>
+          </div>
         </section>
 
         {/* Featured Menu Section */}
@@ -177,11 +216,21 @@ export default function Home() {
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {MENU_ITEMS.map((item) => (
-              <Card key={item.name} className="flex flex-col justify-between">
+              <Card
+                key={item.name}
+                className="group flex flex-col justify-between bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lg"
+              >
                 <CardHeader>
                   <div className="flex items-start justify-between gap-2">
-                    <CardTitle className="text-lg">{item.name}</CardTitle>
-                    <Badge variant={item.variant}>{item.tag}</Badge>
+                    <CardTitle className="text-lg transition-colors duration-200 group-hover:text-primary">
+                      {item.name}
+                    </CardTitle>
+                    <Badge
+                      variant={item.variant}
+                      className="transition-transform duration-200 group-hover:scale-105"
+                    >
+                      {item.tag}
+                    </Badge>
                   </div>
                   <CardDescription className="pt-1.5 leading-relaxed">
                     {item.description}
@@ -189,8 +238,15 @@ export default function Home() {
                 </CardHeader>
                 <CardFooter className="flex items-center justify-between border-t pt-4">
                   <span className="font-semibold">{item.price}</span>
-                  <Button size="sm" variant="secondary">
-                    Add to Order
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="transition-all duration-200 group-hover:bg-primary group-hover:text-primary-foreground active:scale-95"
+                  >
+                    <span>Add to Order</span>
+                    <span className="ml-1 inline-block transition-transform duration-200 group-hover:translate-x-1">
+                      →
+                    </span>
                   </Button>
                 </CardFooter>
               </Card>
@@ -214,22 +270,26 @@ export default function Home() {
               weight, and every table has power outlets and warm lighting.
             </p>
             <div className="grid grid-cols-3 gap-4 pt-4">
-              <div className="rounded-lg border bg-card p-4">
-                <p className="text-2xl font-bold text-primary">100%</p>
-                <p className="text-xs text-muted-foreground">Arabica Beans</p>
-              </div>
-              <div className="rounded-lg border bg-card p-4">
-                <p className="text-2xl font-bold text-primary">48 hrs</p>
-                <p className="text-xs text-muted-foreground">Fresh Roast Window</p>
-              </div>
-              <div className="rounded-lg border bg-card p-4">
-                <p className="text-2xl font-bold text-primary">Free</p>
-                <p className="text-xs text-muted-foreground">Fiber Wi-Fi</p>
-              </div>
+              {[
+                { stat: "100%", label: "Arabica Beans" },
+                { stat: "48 hrs", label: "Fresh Roast Window" },
+                { stat: "Free", label: "Fiber Wi-Fi" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-lg border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-md"
+                >
+                  <p className="text-2xl font-bold text-primary">{item.stat}</p>
+                  <p className="text-xs text-muted-foreground">{item.label}</p>
+                </div>
+              ))}
             </div>
           </div>
 
-          <Card id="visit" className="bg-card">
+          <Card
+            id="visit"
+            className="bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg"
+          >
             <CardHeader>
               <CardTitle>Visit Le café</CardTitle>
               <CardDescription>
@@ -249,17 +309,20 @@ export default function Home() {
                   Monday – Friday: 6:00 AM – 9:00 PM
                 </p>
                 <p className="text-muted-foreground">
-                  Saturday – Sunday: 5:00 AM – 10:00 PM
+                  Saturday – Sunday: 8:00 AM – 10:00 PM
                 </p>
               </div>
               <div>
                 <p className="font-semibold">Contact</p>
-                <p className="text-muted-foreground">ti's@lecafe.example.com</p>
+                <p className="text-muted-foreground">hello@lecafe.example.com</p>
               </div>
             </CardContent>
             <CardFooter>
               <a href="#menu" className="w-full">
-                <Button className="w-full" variant="outline">
+                <Button
+                  className="w-full transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+                  variant="outline"
+                >
                   Browse Today&apos;s Menu
                 </Button>
               </a>
@@ -269,7 +332,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t py-8">
+      <footer className="relative z-10 border-t py-8">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 text-sm text-muted-foreground sm:flex-row">
           <p className="font-semibold text-foreground">Le café</p>
           <p>© 2026 Le café Roasters. All rights reserved.</p>
