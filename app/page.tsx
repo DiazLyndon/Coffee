@@ -21,7 +21,11 @@ interface MenuItem {
   variant: "default" | "secondary" | "outline";
   description: string;
   price: string;
+  image: string;
 }
+
+const HERO_POUROVER_IMAGE =
+  "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80";
 
 const MENU_ITEMS: MenuItem[] = [
   {
@@ -32,6 +36,8 @@ const MENU_ITEMS: MenuItem[] = [
     description:
       "Double-shot house espresso folded into silky steamed milk with slow-cooked amber caramel.",
     price: "₱145",
+    image:
+      "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80",
   },
   {
     name: "Spiced Ube Cold Brew",
@@ -41,6 +47,8 @@ const MENU_ITEMS: MenuItem[] = [
     description:
       "18-hour steeped single-origin cold brew topped with lightly whipped purple yam cream.",
     price: "₱160",
+    image:
+      "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80",
   },
   {
     name: "Toasted Hazelnut Cortado",
@@ -50,6 +58,8 @@ const MENU_ITEMS: MenuItem[] = [
     description:
       "Equal parts rich espresso and warm micro-foam infused with roasted hazelnut.",
     price: "₱130",
+    image:
+      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
   },
   {
     name: "Honey Citrus Espresso Tonic",
@@ -59,6 +69,8 @@ const MENU_ITEMS: MenuItem[] = [
     description:
       "Bright floral espresso poured over chilled tonic water, wildflower honey, and orange peel.",
     price: "₱155",
+    image:
+      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80",
   },
   {
     name: "Brown Butter Croissant",
@@ -68,6 +80,8 @@ const MENU_ITEMS: MenuItem[] = [
     description:
       "Flaky, 27-layer laminated pastry brushed with caramelized brown butter every morning.",
     price: "₱115",
+    image:
+      "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
   },
   {
     name: "Matcha Espresso Fusion",
@@ -77,6 +91,8 @@ const MENU_ITEMS: MenuItem[] = [
     description:
       "Ceremonial-grade Uji matcha layered over cold oat milk and a bold ristretto float.",
     price: "₱170",
+    image:
+      "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
@@ -159,7 +175,6 @@ export default function Home() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
-        {/* Top-Left Roasted Coffee Bean */}
         <svg
           viewBox="0 0 64 64"
           className="animate-drift-slow absolute top-24 left-[6%] h-12 w-12 text-primary/15"
@@ -181,7 +196,6 @@ export default function Home() {
           />
         </svg>
 
-        {/* Top-Right Steaming Coffee Cup Silhouette */}
         <svg
           viewBox="0 0 80 80"
           className="animate-float absolute top-28 right-[7%] h-20 w-20 text-accent/20"
@@ -199,7 +213,6 @@ export default function Home() {
           <path className="animate-steam-3" d="M44 24 C42 19, 46 15, 44 10" />
         </svg>
 
-        {/* Mid-Left Subtle Coffee Cup Stain Ring */}
         <svg
           viewBox="0 0 120 120"
           className="animate-spin-slow absolute top-[46%] -left-8 h-44 w-44 text-accent/15"
@@ -216,7 +229,6 @@ export default function Home() {
           <circle cx="60" cy="60" r="41" strokeWidth="1.2" opacity="0.6" />
         </svg>
 
-        {/* Mid-Right Tumbling Coffee Bean */}
         <svg
           viewBox="0 0 64 64"
           className="animate-drift-reverse absolute top-[62%] right-[10%] h-14 w-14 text-secondary/45"
@@ -238,7 +250,6 @@ export default function Home() {
           />
         </svg>
 
-        {/* Bottom-Left Small Coffee Bean */}
         <svg
           viewBox="0 0 64 64"
           className="animate-float absolute bottom-20 left-[14%] h-10 w-10 text-primary/15"
@@ -368,12 +379,20 @@ export default function Home() {
               <span className="animate-steam-3 h-5 w-1 rounded-full bg-primary/40 blur-[1px]" />
             </div>
 
-            <Card className="animate-float relative overflow-hidden border-2 border-primary/15 bg-card shadow-md transition-shadow duration-300 hover:shadow-xl">
+            <Card className="animate-float relative overflow-hidden border-2 border-primary/15 bg-card p-0 shadow-md transition-shadow duration-300 hover:shadow-xl">
               <div
                 aria-hidden="true"
-                className="animate-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-secondary/20 to-transparent"
+                className="animate-shimmer pointer-events-none absolute inset-y-0 left-0 z-10 w-1/3 bg-gradient-to-r from-transparent via-secondary/20 to-transparent"
               />
-              <CardHeader>
+              <div className="h-44 w-full overflow-hidden border-b bg-muted">
+                <img
+                  src={HERO_POUROVER_IMAGE}
+                  alt="Twilight Reserve Pour-Over coffee"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </div>
+              <CardHeader className="pt-5">
                 <div className="flex items-center justify-between">
                   <Badge>Roaster&apos;s Pick</Badge>
                   <span className="text-xs font-medium text-muted-foreground">
@@ -397,7 +416,7 @@ export default function Home() {
                   <span className="font-medium">V60 Hand Pour (3 mins)</span>
                 </div>
               </CardContent>
-              <CardFooter className="flex items-center justify-between border-t pt-4">
+              <CardFooter className="flex items-center justify-between border-t py-4">
                 <span className="text-lg font-bold">₱165 / cup</span>
                 <a href="#menu">
                   <Button
@@ -449,25 +468,35 @@ export default function Home() {
               return (
                 <Card
                   key={item.name}
-                  className="group flex flex-col justify-between bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lg"
+                  className="group flex flex-col justify-between overflow-hidden bg-card p-0 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lg"
                 >
-                  <CardHeader>
-                    <div className="flex items-start justify-between gap-2">
-                      <CardTitle className="text-lg transition-colors duration-200 group-hover:text-primary">
-                        {item.name}
-                      </CardTitle>
-                      <Badge
-                        variant={item.variant}
-                        className="transition-transform duration-200 group-hover:scale-105"
-                      >
-                        {item.tag}
-                      </Badge>
+                  <div>
+                    <div className="h-40 w-full overflow-hidden border-b bg-muted">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
                     </div>
-                    <CardDescription className="pt-1.5 leading-relaxed">
-                      {item.description}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardFooter className="flex items-center justify-between border-t pt-4">
+                    <CardHeader className="pt-5">
+                      <div className="flex items-start justify-between gap-2">
+                        <CardTitle className="text-lg transition-colors duration-200 group-hover:text-primary">
+                          {item.name}
+                        </CardTitle>
+                        <Badge
+                          variant={item.variant}
+                          className="transition-transform duration-200 group-hover:scale-105"
+                        >
+                          {item.tag}
+                        </Badge>
+                      </div>
+                      <CardDescription className="pt-1.5 leading-relaxed">
+                        {item.description}
+                      </CardDescription>
+                    </CardHeader>
+                  </div>
+                  <CardFooter className="flex items-center justify-between border-t py-4">
                     <span className="font-semibold">{item.price}</span>
                     <Button
                       type="button"
