@@ -154,6 +154,113 @@ export default function Home() {
         className="animate-drift-slow pointer-events-none fixed bottom-28 right-[22%] z-0 h-2.5 w-2.5 rounded-full bg-primary/30"
       />
 
+      {/* Floating Coffee Beans, Steaming Mug & Espresso Ring Background Layer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        {/* Top-Left Roasted Coffee Bean */}
+        <svg
+          viewBox="0 0 64 64"
+          className="animate-drift-slow absolute top-24 left-[6%] h-12 w-12 text-primary/15"
+          fill="currentColor"
+        >
+          <ellipse
+            cx="32"
+            cy="32"
+            rx="18"
+            ry="26"
+            transform="rotate(-24 32 32)"
+          />
+          <path
+            d="M24 10 C34 24, 30 40, 40 54"
+            fill="none"
+            stroke="var(--background)"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        {/* Top-Right Steaming Coffee Cup Silhouette */}
+        <svg
+          viewBox="0 0 80 80"
+          className="animate-float absolute top-28 right-[7%] h-20 w-20 text-accent/20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M18 34 H54 V50 C54 60 46 66 36 66 C26 66 18 60 18 50 Z" />
+          <path d="M54 38 H61 C65 38 68 41 68 45 C68 49 65 52 61 52 H54" />
+          <path d="M14 68 H58" />
+          <path className="animate-steam-1" d="M28 24 C26 19, 30 15, 28 10" />
+          <path className="animate-steam-2" d="M36 22 C34 17, 38 13, 36 8" />
+          <path className="animate-steam-3" d="M44 24 C42 19, 46 15, 44 10" />
+        </svg>
+
+        {/* Mid-Left Subtle Coffee Cup Stain Ring */}
+        <svg
+          viewBox="0 0 120 120"
+          className="animate-spin-slow absolute top-[46%] -left-8 h-44 w-44 text-accent/15"
+          fill="none"
+          stroke="currentColor"
+        >
+          <circle
+            cx="60"
+            cy="60"
+            r="46"
+            strokeWidth="3"
+            strokeDasharray="18 6 40 8"
+          />
+          <circle cx="60" cy="60" r="41" strokeWidth="1.2" opacity="0.6" />
+        </svg>
+
+        {/* Mid-Right Tumbling Coffee Bean */}
+        <svg
+          viewBox="0 0 64 64"
+          className="animate-drift-reverse absolute top-[62%] right-[10%] h-14 w-14 text-secondary/45"
+          fill="currentColor"
+        >
+          <ellipse
+            cx="32"
+            cy="32"
+            rx="17"
+            ry="25"
+            transform="rotate(32 32 32)"
+          />
+          <path
+            d="M42 11 C31 24, 33 40, 22 53"
+            fill="none"
+            stroke="var(--background)"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        {/* Bottom-Left Small Coffee Bean */}
+        <svg
+          viewBox="0 0 64 64"
+          className="animate-float absolute bottom-20 left-[14%] h-10 w-10 text-primary/15"
+          fill="currentColor"
+        >
+          <ellipse
+            cx="32"
+            cy="32"
+            rx="16"
+            ry="24"
+            transform="rotate(15 32 32)"
+          />
+          <path
+            d="M36 10 C29 25, 35 39, 28 54"
+            fill="none"
+            stroke="var(--background)"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+
       {/* Top Navigation */}
       <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">

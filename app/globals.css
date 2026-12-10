@@ -267,7 +267,18 @@ html {
     transform: translate3d(-40px, -28px, 0px) rotate(6deg);
   }
 }
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
 .animate-fade-up {
   animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
