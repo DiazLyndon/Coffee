@@ -96,6 +96,15 @@ const MENU_ITEMS: MenuItem[] = [
   },
 ];
 
+const SIGN_RIBBON_ITEMS = [
+  "OPEN DAILY IN TAPUAC, DAGUPAN",
+  "SMALL-BATCH ARABICA ROASTS",
+  "FREE OAT & SOY MILK SWAPS",
+  "FRESH CROISSANTS AT SUNRISE",
+  "COZY STUDY OUTLETS & FIBER WI-FI",
+  "TWILIGHT POUR-OVER BATCH #42",
+];
+
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<Category>("All");
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -170,14 +179,31 @@ export default function Home() {
         className="animate-drift-slow pointer-events-none fixed bottom-28 right-[22%] z-0 h-2.5 w-2.5 rounded-full bg-primary/30"
       />
 
-      {/* Floating Coffee Beans, Steaming Mug & Espresso Ring Background Layer */}
+      {/* Floating Café Signs with Text Drifting Around the Screen */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
+        <div className="animate-sign-sway absolute top-32 left-[4%] hidden rounded-lg border border-primary/20 bg-card/85 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-primary/80 shadow-xs backdrop-blur-xs lg:block">
+          ✦ FRESH ROAST DAILY
+        </div>
+
+        <div className="animate-drift-slow absolute top-[44%] right-[3%] hidden rounded-lg border border-accent/30 bg-card/85 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-accent shadow-xs backdrop-blur-xs xl:block">
+          ☕ TAPUAC ROASTERY
+        </div>
+
+        <div className="animate-drift-reverse absolute bottom-32 left-[5%] hidden rounded-lg border border-secondary/50 bg-secondary/25 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-foreground/80 shadow-xs backdrop-blur-xs lg:block">
+          🥐 WARM PASTRIES
+        </div>
+
+        <div className="animate-sign-sway absolute bottom-20 right-[5%] hidden rounded-lg border border-primary/20 bg-card/85 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-primary/80 shadow-xs backdrop-blur-xs xl:block">
+          ✦ LATE STUDY VIBES
+        </div>
+
+        {/* Top-Left Roasted Coffee Bean */}
         <svg
           viewBox="0 0 64 64"
-          className="animate-drift-slow absolute top-24 left-[6%] h-12 w-12 text-primary/15"
+          className="animate-drift-slow absolute top-24 left-[18%] h-11 w-11 text-primary/15"
           fill="currentColor"
         >
           <ellipse
@@ -196,9 +222,10 @@ export default function Home() {
           />
         </svg>
 
+        {/* Top-Right Steaming Coffee Cup Silhouette */}
         <svg
           viewBox="0 0 80 80"
-          className="animate-float absolute top-28 right-[7%] h-20 w-20 text-accent/20"
+          className="animate-float absolute top-24 right-[7%] h-20 w-20 text-accent/20"
           fill="none"
           stroke="currentColor"
           strokeWidth="3"
@@ -213,9 +240,10 @@ export default function Home() {
           <path className="animate-steam-3" d="M44 24 C42 19, 46 15, 44 10" />
         </svg>
 
+        {/* Mid-Left Subtle Coffee Cup Stain Ring */}
         <svg
           viewBox="0 0 120 120"
-          className="animate-spin-slow absolute top-[46%] -left-8 h-44 w-44 text-accent/15"
+          className="animate-spin-slow absolute top-[48%] -left-8 h-44 w-44 text-accent/15"
           fill="none"
           stroke="currentColor"
         >
@@ -229,6 +257,7 @@ export default function Home() {
           <circle cx="60" cy="60" r="41" strokeWidth="1.2" opacity="0.6" />
         </svg>
 
+        {/* Mid-Right Tumbling Coffee Bean */}
         <svg
           viewBox="0 0 64 64"
           className="animate-drift-reverse absolute top-[62%] right-[10%] h-14 w-14 text-secondary/45"
@@ -246,27 +275,6 @@ export default function Home() {
             fill="none"
             stroke="var(--background)"
             strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-        </svg>
-
-        <svg
-          viewBox="0 0 64 64"
-          className="animate-float absolute bottom-20 left-[14%] h-10 w-10 text-primary/15"
-          fill="currentColor"
-        >
-          <ellipse
-            cx="32"
-            cy="32"
-            rx="16"
-            ry="24"
-            transform="rotate(15 32 32)"
-          />
-          <path
-            d="M36 10 C29 25, 35 39, 28 54"
-            fill="none"
-            stroke="var(--background)"
-            strokeWidth="3.2"
             strokeLinecap="round"
           />
         </svg>
@@ -431,6 +439,21 @@ export default function Home() {
             </Card>
           </div>
         </section>
+
+        {/* Moving Café Signboard Ribbon */}
+        <div className="mb-10 overflow-hidden rounded-xl border bg-card/90 py-3 shadow-2xs backdrop-blur-xs">
+          <div className="animate-marquee gap-8">
+            {[...SIGN_RIBBON_ITEMS, ...SIGN_RIBBON_ITEMS].map((text, idx) => (
+              <span
+                key={`${text}-${idx}`}
+                className="flex shrink-0 items-center gap-3 text-xs font-semibold tracking-wider text-muted-foreground"
+              >
+                <span className="text-accent">✦</span>
+                <span>{text}</span>
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* Featured Menu Section */}
         <section id="menu" className="border-t py-16">

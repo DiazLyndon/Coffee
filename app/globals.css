@@ -322,3 +322,34 @@ html {
 .animate-drift-reverse {
   animation: driftReverse 18s ease-in-out infinite;
 }
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes signSway {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(14px, -12px, 0px) rotate(2.5deg);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-sign-sway {
+  animation: signSway 8s ease-in-out infinite;
+}
