@@ -1,5 +1,5 @@
 "use client";
-
+import { RegisterLink, LoginLink } from "@kinde-oss/kinde-auth-nextjs/components";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,7 +28,7 @@ const HERO_POUROVER_IMAGE =
   "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80";
 
 const MENU_ITEMS: MenuItem[] = [
-  // Drinks (6)
+  // Drinks (7)
   {
     name: "Caramel Velvet Latte",
     category: "Drinks",
@@ -351,10 +351,10 @@ export default function Home() {
 
       {/* Top Navigation (Always Pinned to Top) */}
       <header className="fixed top-0 right-0 left-0 z-40 border-b bg-background/90 backdrop-blur-md transition-colors duration-500">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
           <a
             href="#"
-            className="flex items-center gap-2 text-xl font-bold tracking-tight transition-opacity hover:opacity-80"
+            className="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight transition-opacity hover:opacity-80"
           >
             <span>Le café</span>
             <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-secondary" />
@@ -376,7 +376,8 @@ export default function Home() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          {/* Right-Edge Controls */}
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             <Button
               type="button"
               size="sm"
@@ -400,6 +401,14 @@ export default function Home() {
                 )}
               </Button>
             </a>
+
+            <LoginLink className="inline-flex h-8 cursor-pointer items-center justify-center rounded-md border border-input bg-background px-3 text-xs font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-muted active:scale-95">
+              Sign in
+            </LoginLink>
+
+            <RegisterLink className="inline-flex h-8 cursor-pointer items-center justify-center rounded-md bg-secondary px-3 text-xs font-medium text-secondary-foreground transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90 active:scale-95">
+              Sign up
+            </RegisterLink>
           </div>
         </div>
       </header>
