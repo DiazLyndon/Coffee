@@ -280,8 +280,8 @@ export default function Home() {
         </svg>
       </div>
 
-      {/* Top Navigation */}
-      <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur-md">
+      {/* Top Navigation (Always Pinned to Top) */}
+      <header className="fixed top-0 right-0 left-0 z-40 border-b bg-background/90 backdrop-blur-md transition-colors duration-500">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
           <a
             href="#"
@@ -335,7 +335,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-5xl px-6">
+      <main className="relative z-10 mx-auto max-w-5xl px-6 pt-20">
         {/* Hero Section */}
         <section className="grid grid-cols-1 items-center gap-10 py-16 md:grid-cols-2 md:py-24">
           <div className="space-y-5">
@@ -456,7 +456,7 @@ export default function Home() {
         </div>
 
         {/* Featured Menu Section */}
-        <section id="menu" className="border-t py-16">
+        <section id="menu" className="scroll-mt-24 border-t py-16">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-sm font-medium text-accent">Crafted Daily</p>
@@ -543,7 +543,7 @@ export default function Home() {
         {/* About & Visit Section */}
         <section
           id="about"
-          className="grid grid-cols-1 gap-8 border-t py-16 md:grid-cols-2"
+          className="grid scroll-mt-24 grid-cols-1 gap-8 border-t py-16 md:grid-cols-2"
         >
           <div className="space-y-4">
             <p className="text-sm font-medium text-accent">Our Craft</p>
@@ -574,7 +574,7 @@ export default function Home() {
 
           <Card
             id="visit"
-            className="bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg"
+            className="scroll-mt-24 bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg"
           >
             <CardHeader>
               <CardTitle>Visit Le café</CardTitle>
