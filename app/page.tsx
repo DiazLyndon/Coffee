@@ -28,6 +28,7 @@ const HERO_POUROVER_IMAGE =
   "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80";
 
 const MENU_ITEMS: MenuItem[] = [
+  // Drinks (6)
   {
     name: "Caramel Velvet Latte",
     category: "Drinks",
@@ -73,6 +74,41 @@ const MENU_ITEMS: MenuItem[] = [
       "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80",
   },
   {
+    name: "Batangas Kapeng Barako Brew",
+    category: "Drinks",
+    tag: "Pinoy Classic",
+    variant: "default",
+    description:
+      "Bold, aromatic Liberica coffee brewed rich and strong with a smoky, spiced finish.",
+    price: "₱135",
+    image:
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Tsokolate Eh & Oat Mocha",
+    category: "Drinks",
+    tag: "Pinoy Classic",
+    variant: "secondary",
+    description:
+      "Thick, velvety tablea cacao whisked warm with a shot of espresso and creamy oat milk.",
+    price: "₱165",
+    image:
+      "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Buko Pandan Iced Latte",
+    category: "Drinks",
+    tag: "Island Twist",
+    variant: "outline",
+    description:
+      "Fragrant pandan-infused milk and young coconut notes layered over smooth house espresso.",
+    price: "₱160",
+    image:
+      "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80",
+  },
+
+  // Pastries (5)
+  {
     name: "Brown Butter Croissant",
     category: "Pastries",
     tag: "Fresh Baked",
@@ -84,25 +120,58 @@ const MENU_ITEMS: MenuItem[] = [
       "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
   },
   {
-    name: "Matcha Espresso Fusion",
-    category: "Drinks",
-    tag: "Signature",
+    name: "Ube Halaya Cheese Ensaymada",
+    category: "Pastries",
+    tag: "Pinoy Classic",
     variant: "default",
     description:
-      "Ceremonial-grade Uji matcha layered over cold oat milk and a bold ristretto float.",
-    price: "₱170",
+      "Soft brioche swirl crowned with sweet ube jam, salted buttercream, and grated cheddar.",
+    price: "₱125",
     image:
-      "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Bibingka Butter Loaf",
+    category: "Pastries",
+    tag: "Pinoy Classic",
+    variant: "secondary",
+    description:
+      "Tender coconut-rice inspired loaf cake baked with toasted coconut and salted egg warmth.",
+    price: "₱120",
+    image:
+      "https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Pandesal Brioche Cinnamon Roll",
+    category: "Pastries",
+    tag: "Fresh Baked",
+    variant: "outline",
+    description:
+      "Crumb-dusted golden roll swirled with warm cinnamon sugar and vanilla glaze.",
+    price: "₱110",
+    image:
+      "https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Salted Caramel Custard Tart",
+    category: "Pastries",
+    tag: "Bestseller",
+    variant: "default",
+    description:
+      "Crisp shortcrust shell filled with silky leche-flan style custard and sea-salt caramel.",
+    price: "₱135",
+    image:
+      "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
 const SIGN_RIBBON_ITEMS = [
   "OPEN DAILY IN TAPUAC, DAGUPAN",
-  "SMALL-BATCH ARABICA ROASTS",
+  "KAPENG BARAKO & TSOKOLATE EH",
+  "UBE ENSAYMADA & BIBINGKA LOAF",
   "FREE OAT & SOY MILK SWAPS",
   "FRESH CROISSANTS AT SUNRISE",
   "COZY STUDY OUTLETS & FIBER WI-FI",
-  "TWILIGHT POUR-OVER BATCH #42",
 ];
 
 export default function Home() {
@@ -193,7 +262,7 @@ export default function Home() {
         </div>
 
         <div className="animate-drift-reverse absolute bottom-32 left-[5%] hidden rounded-lg border border-secondary/50 bg-secondary/25 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-foreground/80 shadow-xs backdrop-blur-xs lg:block">
-          🥐 WARM PASTRIES
+          🥐 UBE & WARM PASTRIES
         </div>
 
         <div className="animate-sign-sway absolute bottom-20 right-[5%] hidden rounded-lg border border-primary/20 bg-card/85 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-primary/80 shadow-xs backdrop-blur-xs xl:block">
@@ -351,8 +420,8 @@ export default function Home() {
 
             <p className="animate-fade-up-delay-2 text-base leading-relaxed text-muted-foreground">
               At Le café, we roast ethically sourced beans in small weekly
-              batches and pair them with hand-laminated pastries crafted fresh
-              before sunrise.
+              batches and pair them with hand-laminated pastries and Filipino
+              favorites crafted fresh before sunrise.
             </p>
 
             <div className="animate-fade-up-delay-2 flex flex-wrap gap-3 pt-2">
@@ -509,7 +578,7 @@ export default function Home() {
                         </CardTitle>
                         <Badge
                           variant={item.variant}
-                          className="transition-transform duration-200 group-hover:scale-105"
+                          className="shrink-0 transition-transform duration-200 group-hover:scale-105"
                         >
                           {item.tag}
                         </Badge>
