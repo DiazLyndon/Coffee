@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -84,6 +84,21 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<Category>("All");
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [nightMode, setNightMode] = useState(false);
+  const [cursor, setCursor] = useState({ x: -300, y: -300 });
+
+  useEffect(() => {
+    function handleMouseMove(e: MouseEvent) {
+      setCursor({ x: e.clientX, y: e.clientY });
+    }
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", nightMode);
+    document.body.classList.toggle("dark", nightMode);
+  }, [nightMode]);
 
   const filteredItems =
     selectedCategory === "All"
@@ -96,17 +111,48 @@ export default function Home() {
     setCounts((prev) => ({ ...prev, [name]: (prev[name] ?? 0) + 1 }));
   }
 
-  function handleNightToggle() {
-    const next = !nightMode;
-    setNightMode(next);
-    document.documentElement.classList.toggle("dark", next);
-  }
-
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground transition-colors duration-500">
-      {/* Soft Ambient Warm Glows */}
-      <div className="pointer-events-none fixed -top-32 -left-32 h-96 w-96 rounded-full bg-secondary/25 blur-3xl" />
-      <div className="pointer-events-none fixed top-1/2 -right-32 h-96 w-96 rounded-full bg-accent/15 blur-3xl" />
+    <div
+      className={`${
+        nightMode ? "dark" : ""
+      } relative min-h-screen overflow-x-hidden bg-background text-foreground transition-colors duration-500`}
+    >
+      {/* Mouse-Following Cozy Spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 z-0 h-80 w-80 rounded-full bg-secondary/25 blur-3xl transition-transform duration-500 ease-out"
+        style={{
+          transform: `translate3d(${cursor.x}px, ${cursor.y}px, 0) translate(-50%, -50%)`,
+        }}
+      />
+
+      {/* Moving Background Orbs & Floating Accents */}
+      <div
+        aria-hidden="true"
+        className="animate-drift-slow pointer-events-none fixed -top-28 -left-28 z-0 h-96 w-96 rounded-full bg-secondary/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-drift-reverse pointer-events-none fixed top-1/3 -right-28 z-0 h-96 w-96 rounded-full bg-accent/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-drift-slow pointer-events-none fixed bottom-16 left-1/4 z-0 h-64 w-64 rounded-full bg-primary/10 blur-3xl"
+      />
+
+      {/* Subtle Floating Roast Dots Around the Screen */}
+      <div
+        aria-hidden="true"
+        className="animate-float pointer-events-none fixed top-28 right-[14%] z-0 h-3 w-3 rounded-full bg-accent/40"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-drift-reverse pointer-events-none fixed top-[58%] left-[8%] z-0 h-4 w-4 rounded-full border border-primary/25 bg-secondary/30"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-drift-slow pointer-events-none fixed bottom-28 right-[22%] z-0 h-2.5 w-2.5 rounded-full bg-primary/30"
+      />
 
       {/* Top Navigation */}
       <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur-md">
@@ -137,9 +183,10 @@ export default function Home() {
 
           <div className="flex items-center gap-2.5">
             <Button
+              type="button"
               size="sm"
               variant="outline"
-              onClick={handleNightToggle}
+              onClick={() => setNightMode((prev) => !prev)}
               className="transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
             >
               {nightMode ? "Day Mode" : "Night Mode"}
@@ -152,7 +199,7 @@ export default function Home() {
               >
                 <span>Order Ahead</span>
                 {totalTray > 0 && (
-                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1.5 text-xs font-bold text-secondary-foreground">
+                  <span className="animate-pop inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1.5 text-xs font-bold text-secondary-foreground">
                     {totalTray}
                   </span>
                 )}
@@ -203,7 +250,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Floating Roaster's Pick Card with Rising Steam Wisps */}
+          {/* Floating Roaster's Pick Card with Rising Steam Wisps + Shimmer */}
           <div className="animate-fade-up-delay-1 relative pt-4">
             <div
               aria-hidden="true"
@@ -214,7 +261,11 @@ export default function Home() {
               <span className="animate-steam-3 h-5 w-1 rounded-full bg-primary/40 blur-[1px]" />
             </div>
 
-            <Card className="animate-float border-2 border-primary/15 bg-card shadow-md transition-shadow duration-300 hover:shadow-xl">
+            <Card className="animate-float relative overflow-hidden border-2 border-primary/15 bg-card shadow-md transition-shadow duration-300 hover:shadow-xl">
+              <div
+                aria-hidden="true"
+                className="animate-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-secondary/20 to-transparent"
+              />
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <Badge>Roaster&apos;s Pick</Badge>
@@ -274,6 +325,7 @@ export default function Home() {
             {(["All", "Drinks", "Pastries"] as Category[]).map((cat) => (
               <Button
                 key={cat}
+                type="button"
                 size="sm"
                 variant={selectedCategory === cat ? "default" : "outline"}
                 onClick={() => setSelectedCategory(cat)}
@@ -311,6 +363,7 @@ export default function Home() {
                   <CardFooter className="flex items-center justify-between border-t pt-4">
                     <span className="font-semibold">{item.price}</span>
                     <Button
+                      type="button"
                       size="sm"
                       variant="secondary"
                       onClick={() => addItem(item.name)}
