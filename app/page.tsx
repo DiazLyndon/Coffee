@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -9,51 +12,68 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-const MENU_ITEMS = [
+type Category = "All" | "Drinks" | "Pastries";
+
+interface MenuItem {
+  name: string;
+  category: Exclude<Category, "All">;
+  tag: string;
+  variant: "default" | "secondary" | "outline";
+  description: string;
+  price: string;
+}
+
+const MENU_ITEMS: MenuItem[] = [
   {
     name: "Caramel Velvet Latte",
+    category: "Drinks",
     tag: "Bestseller",
-    variant: "default" as const,
+    variant: "default",
     description:
       "Double-shot house espresso folded into silky steamed milk with slow-cooked amber caramel.",
     price: "₱145",
   },
   {
     name: "Spiced Ube Cold Brew",
+    category: "Drinks",
     tag: "House Special",
-    variant: "secondary" as const,
+    variant: "secondary",
     description:
       "18-hour steeped single-origin cold brew topped with lightly whipped purple yam cream.",
     price: "₱160",
   },
   {
     name: "Toasted Hazelnut Cortado",
+    category: "Drinks",
     tag: "Hot",
-    variant: "outline" as const,
+    variant: "outline",
     description:
       "Equal parts rich espresso and warm micro-foam infused with roasted hazelnut.",
     price: "₱130",
   },
   {
     name: "Honey Citrus Espresso Tonic",
+    category: "Drinks",
     tag: "Iced",
-    variant: "secondary" as const,
+    variant: "secondary",
     description:
       "Bright floral espresso poured over chilled tonic water, wildflower honey, and orange peel.",
     price: "₱155",
   },
   {
     name: "Brown Butter Croissant",
+    category: "Pastries",
     tag: "Fresh Baked",
-    variant: "outline" as const,
+    variant: "outline",
     description:
       "Flaky, 27-layer laminated pastry brushed with caramelized brown butter every morning.",
     price: "₱115",
   },
   {
     name: "Matcha Espresso Fusion",
+    category: "Drinks",
     tag: "Signature",
-    variant: "default" as const,
+    variant: "default",
     description:
       "Ceremonial-grade Uji matcha layered over cold oat milk and a bold ristretto float.",
     price: "₱170",
@@ -61,8 +81,29 @@ const MENU_ITEMS = [
 ];
 
 export default function Home() {
+  const [selectedCategory, setSelectedCategory] = useState<Category>("All");
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  const [nightMode, setNightMode] = useState(false);
+
+  const filteredItems =
+    selectedCategory === "All"
+      ? MENU_ITEMS
+      : MENU_ITEMS.filter((item) => item.category === selectedCategory);
+
+  const totalTray = Object.values(counts).reduce((a, b) => a + b, 0);
+
+  function addItem(name: string) {
+    setCounts((prev) => ({ ...prev, [name]: (prev[name] ?? 0) + 1 }));
+  }
+
+  function handleNightToggle() {
+    const next = !nightMode;
+    setNightMode(next);
+    document.documentElement.classList.toggle("dark", next);
+  }
+
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
+    <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground transition-colors duration-500">
       {/* Soft Ambient Warm Glows */}
       <div className="pointer-events-none fixed -top-32 -left-32 h-96 w-96 rounded-full bg-secondary/25 blur-3xl" />
       <div className="pointer-events-none fixed top-1/2 -right-32 h-96 w-96 rounded-full bg-accent/15 blur-3xl" />
@@ -94,14 +135,30 @@ export default function Home() {
             ))}
           </nav>
 
-          <a href="#menu">
+          <div className="flex items-center gap-2.5">
             <Button
               size="sm"
+              variant="outline"
+              onClick={handleNightToggle}
               className="transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
             >
-              Order Ahead
+              {nightMode ? "Day Mode" : "Night Mode"}
             </Button>
-          </a>
+
+            <a href="#menu">
+              <Button
+                size="sm"
+                className="gap-2 transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+              >
+                <span>Order Ahead</span>
+                {totalTray > 0 && (
+                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1.5 text-xs font-bold text-secondary-foreground">
+                    {totalTray}
+                  </span>
+                )}
+              </Button>
+            </a>
+          </div>
         </div>
       </header>
 
@@ -148,7 +205,6 @@ export default function Home() {
 
           {/* Floating Roaster's Pick Card with Rising Steam Wisps */}
           <div className="animate-fade-up-delay-1 relative pt-4">
-            {/* Rising Steam Animation */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-2 right-12 flex gap-2.5"
@@ -201,7 +257,7 @@ export default function Home() {
 
         {/* Featured Menu Section */}
         <section id="menu" className="border-t py-16">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-sm font-medium text-accent">Crafted Daily</p>
               <h2 className="text-3xl font-bold tracking-tight">
@@ -214,43 +270,61 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {MENU_ITEMS.map((item) => (
-              <Card
-                key={item.name}
-                className="group flex flex-col justify-between bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lg"
+          <div className="mb-8 flex flex-wrap gap-2">
+            {(["All", "Drinks", "Pastries"] as Category[]).map((cat) => (
+              <Button
+                key={cat}
+                size="sm"
+                variant={selectedCategory === cat ? "default" : "outline"}
+                onClick={() => setSelectedCategory(cat)}
+                className="transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
               >
-                <CardHeader>
-                  <div className="flex items-start justify-between gap-2">
-                    <CardTitle className="text-lg transition-colors duration-200 group-hover:text-primary">
-                      {item.name}
-                    </CardTitle>
-                    <Badge
-                      variant={item.variant}
-                      className="transition-transform duration-200 group-hover:scale-105"
-                    >
-                      {item.tag}
-                    </Badge>
-                  </div>
-                  <CardDescription className="pt-1.5 leading-relaxed">
-                    {item.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardFooter className="flex items-center justify-between border-t pt-4">
-                  <span className="font-semibold">{item.price}</span>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    className="transition-all duration-200 group-hover:bg-primary group-hover:text-primary-foreground active:scale-95"
-                  >
-                    <span>Add to Order</span>
-                    <span className="ml-1 inline-block transition-transform duration-200 group-hover:translate-x-1">
-                      →
-                    </span>
-                  </Button>
-                </CardFooter>
-              </Card>
+                {cat}
+              </Button>
             ))}
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {filteredItems.map((item) => {
+              const count = counts[item.name] ?? 0;
+              return (
+                <Card
+                  key={item.name}
+                  className="group flex flex-col justify-between bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lg"
+                >
+                  <CardHeader>
+                    <div className="flex items-start justify-between gap-2">
+                      <CardTitle className="text-lg transition-colors duration-200 group-hover:text-primary">
+                        {item.name}
+                      </CardTitle>
+                      <Badge
+                        variant={item.variant}
+                        className="transition-transform duration-200 group-hover:scale-105"
+                      >
+                        {item.tag}
+                      </Badge>
+                    </div>
+                    <CardDescription className="pt-1.5 leading-relaxed">
+                      {item.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardFooter className="flex items-center justify-between border-t pt-4">
+                    <span className="font-semibold">{item.price}</span>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => addItem(item.name)}
+                      className="transition-all duration-200 group-hover:bg-primary group-hover:text-primary-foreground active:scale-95"
+                    >
+                      <span>{count > 0 ? `Added (${count})` : "Add to Order"}</span>
+                      <span className="ml-1 inline-block transition-transform duration-200 group-hover:translate-x-1">
+                        →
+                      </span>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              );
+            })}
           </div>
         </section>
 
